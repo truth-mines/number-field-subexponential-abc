@@ -62,7 +62,7 @@ sources:
     location: "arXiv:2612.02284 [math.NT] (2026-12-01, unrefereed preprint)"
     authors:
       - Hector Pasten
-    relationship: adapts
+    relationship: background
     note: >-
       Unrefereed preprint proving log log c << (log rad(abc)) / log log rad(abc) over Q via
       weighted polynomial interpolation, determinant contraction, and dyadic arc selection. Our
