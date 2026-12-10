@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NumberFieldSubexponentialAbc.number_field_abc_subexponential_quantitative",
+    "NumberFieldSubexponentialAbc.number_field_abc_subexponential",
+    "NumberFieldSubexponentialAbc.number_field_abc_triple_subexponential"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

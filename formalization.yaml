@@ -1,0 +1,281 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Unconditional Sub-Exponential abc Inequality over Arbitrary Algebraic Number Fields"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving an unconditional sub-exponential abc
+    inequality over every fixed algebraic number field K ([Field K] [NumberField K]), with zero
+    hypotheses on class number, unit rank, or prime factors, and without Baker's theory of linear
+    forms in logarithms. Let h_K(x) = Height.logHeight₁ x / [K : Q] denote the absolute logarithmic
+    Weil height (absoluteLogHeight) and let r_K(x) denote the degree-normalized logarithmic radical
+    (logarithmicRadical), summing log N_{K/Q}(p) / [K : Q] over all height-one prime ideals p of
+    O_K where v_p(x) != 1 or v_p(1 - x) != 1. Three headline theorems are formalized:
+    (1) number_field_abc_subexponential_quantitative: for every number field K, there exists
+    C_K > 0 such that for all x in K \ {0, 1} with W = max(r_K(x), 16),
+    log+(h_K(x)) <= C_K * (W * log(log W) / log W);
+    (2) number_field_abc_subexponential: for every K and every epsilon > 0, there exists C > 0 such
+    that for all x in K \ {0, 1}, h_K(x) <= C * exp(epsilon * r_K(x));
+    (3) number_field_abc_triple_subexponential: for every K and every epsilon > 0, there exists
+    C > 0 such that for all a, b, c in K \ {0} with a + b = c,
+    Height.logHeight ![a, b, c] / [K : Q] <= C * exp(epsilon * r_K(a / c)).
+    This strictly breaks the standing published exponential barrier log+(h_K(x)) <<_K 1 + r_K(x)
+    of Gyory-Yu (2006) and Gyory (2008, 2022) over arbitrary algebraic number fields K, and extends
+    the recent unconditional rational sub-exponential bounds of Zhang (PALOMAR-2026-11-20-000026)
+    and Pasten (arXiv:2612.02284, unrefereed preprint) from Q to every fixed number field K.
+    Scope boundaries: the quantitative bound carries a log(log W) numerator factor (whereas Pasten
+    proves W / log W over Q); the constants C_K and C(K, epsilon) depend on K and are existentially
+    quantified in the headline statements; and the linear Oesterle-Masser-Vojta abc conjecture over
+    number fields remains open and outside scope. Verified in Lean 4.35.0 with zero sorry outside
+    Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext,
+    Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - "11D75"
+    - "11G50"
+    - "11R04"
+    - "11R27"
+sources:
+  - title: >-
+      Unconditional Sub-Exponential abc Inequality over Arbitrary Algebraic Number Fields via
+      Adelic Determinant Contraction and Unit-Balanced Shell Pigeonholing
+    type: original-proof
+    relationship: other
+    note: >-
+      Self-contained Lean 4.35.0 proof generalizing the weighted-interpolation and determinant-
+      contraction approach from Q to arbitrary algebraic number fields K without Baker's method and
+      with zero class-number, unit-rank, or prime-factor restrictions. Develops an elementary
+      Chebyshev dyadic prime count and Fejer second-moment arc selection, weighted polynomial
+      injectivity over arbitrary characteristic-zero fields, global Product Formula adelic
+      determinant contraction without coprimality hypotheses, S_3-involution proximity extraction,
+      class-group/torsion/Dirichlet-unit generator balancing, and a measure-free Z-basis shell
+      pigeonhole argument.
+  - title: "A bound related to the abc conjecture"
+    type: paper
+    id: "doi:10.48550/arXiv.2612.02284"
+    location: "arXiv:2612.02284 [math.NT] (2026-12-01, unrefereed preprint)"
+    authors:
+      - Hector Pasten
+    relationship: adapts
+    note: >-
+      Unrefereed preprint proving log log c << (log rad(abc)) / log log rad(abc) over Q via
+      weighted polynomial interpolation, determinant contraction, and dyadic arc selection. Our
+      formalization adapts the weighted-interpolation and determinant-contraction architecture to
+      arbitrary algebraic number fields K with full adelic, class-group, Dirichlet-unit, and
+      Z-basis shell machinery, obtaining log+(h_K(x)) <= C_K * (W * log(log W) / log W) (which has
+      an extra log(log W) factor compared to Pasten's W / log W over Q, while still unconditionally
+      sub-exponential for every fixed number field K).
+  - title: "Bounds for the solutions of S-unit equations and decomposable form equations"
+    type: paper
+    id: "doi:10.4064/aa123-1-2"
+    location: "Acta Arithmetica 123 (2006), 9-41"
+    authors:
+      - Kálmán Győry
+      - Kunrui Yu
+    relationship: background
+    note: >-
+      Establishes unconditional effective bounds for S-unit equations and abc-type inequalities
+      over general algebraic number fields K via linear forms in logarithms, yielding an exponential
+      bound log+(h_K(x)) <<_K 1 + r_K(x) in the logarithmic radical. Our theorem breaks this
+      exponential barrier unconditionally for every fixed K.
+  - title: "On the abc conjecture in algebraic number fields"
+    type: paper
+    id: "doi:10.4064/aa133-3-6"
+    location: "Acta Arithmetica 133 (2008), 281-295"
+    authors:
+      - Kálmán Győry
+    relationship: background
+    note: >-
+      Sharpened effective exponential bounds for the number-field abc inequality via Baker's method
+      in the logarithmic radical (polynomial in the multiplicative radical N_{K/Q}(rad_K)).
+  - title: "S-unit equations and Masser's ABC conjecture in algebraic number fields"
+    type: paper
+    id: "doi:10.5486/PMD.2022.9431"
+    location: "Publicationes Mathematicae Debrecen 100 (2022), 499-511"
+    authors:
+      - Kálmán Győry
+    relationship: background
+    note: >-
+      Recent refinement of effective exponential abc bounds over arbitrary algebraic number fields
+      K via linear forms in logarithms; the dependence on the logarithmic radical remained
+      exponential (h_K(x) <= exp(O_K(r_K(x)))).
+  - title: "On the abc conjecture in algebraic number fields"
+    type: paper
+    id: "doi:10.1112/mtk.12230"
+    location: "Mathematika 70 (2024); arXiv:2111.07791"
+    authors:
+      - Andrew Scoones
+    relationship: background
+    note: >-
+      Studies the number-field abc inequality via linear forms in logarithms and obtains
+      sub-exponential bounds under restrictions on the prime factors of the solution; our theorem
+      removes all arithmetic restrictions on prime factors, class number, and unit rank.
+  - title: "A subexponential upper bound for log c in the abc conjecture"
+    type: paper
+    id: "doi:10.5281/zenodo.24407806"
+    location: "Zenodo archive (2026); Palomar Registry PALOMAR-2026-11-20-000026"
+    authors:
+      - Ruiyi Zhang
+    relationship: background
+    note: >-
+      Prior Lean 4 formalization establishing an unconditional sub-exponential abc bound over Q
+      (PALOMAR-2026-11-20-000026). Our formalization proves the unconditional sub-exponential abc
+      bound over every fixed algebraic number field K.
+  - title: "On the Oesterlé-Masser conjecture"
+    type: paper
+    id: "doi:10.1007/bf01294603"
+    location: "Monatshefte für Mathematik 102 (1986), 251-257"
+    authors:
+      - C. L. Stewart
+      - R. Tijdeman
+    relationship: background
+    note: >-
+      First unconditional exponential bound for the rational abc inequality via Baker's theory of
+      linear forms in logarithms.
+  - title: "On the abc conjecture"
+    type: paper
+    id: "doi:10.1007/bf01445201"
+    location: "Mathematische Annalen 291 (1991), 225-230"
+    authors:
+      - C. L. Stewart
+      - Kunrui Yu
+    relationship: background
+    note: >-
+      Improved unconditional bound log c << rad(abc)^(2/3 + epsilon) over Q via linear forms in
+      logarithms.
+  - title: "On the abc conjecture, II"
+    type: paper
+    id: "doi:10.1215/s0012-7094-01-10815-6"
+    location: "Duke Mathematical Journal 108 (2001), 169-181"
+    authors:
+      - C. L. Stewart
+      - Kunrui Yu
+    relationship: background
+    note: >-
+      Standing Baker-method benchmark over Q giving log c << rad(abc)^(1/3 + epsilon), i.e.,
+      exponential in log rad(abc).
+  - title: "Diophantine Approximations and Value Distribution Theory"
+    type: book
+    id: "doi:10.1007/BFb0072989"
+    location: "Lecture Notes in Mathematics 1239, Springer (1987)"
+    authors:
+      - Paul Vojta
+    relationship: background
+    note: >-
+      Formulates the general height-radical conjecture (the Oesterle-Masser-Vojta linear abc
+      conjecture) over algebraic number fields; this linear conjecture remains open and outside
+      the scope of the present formalization.
+related_formalizations:
+  - id: "PALOMAR-2026-11-20-000026"
+    relationship: other
+    note: >-
+      Ruiyi Zhang's Lean 4 formalization of an unconditional sub-exponential abc bound over Q
+      (AbcSubexp.subexp). The present standalone repository is code-independent and extends the
+      unconditional sub-exponential abc inequality from Q to every fixed algebraic number field K
+      using adelic determinant contraction, class-group/Dirichlet-unit balancing, and Z-basis shell
+      pigeonholing.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all three headline theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero
+    native_decide, and zero sorries outside Challenge.lean. Out of scope: removing the log(log W)
+    numerator factor to match W / log W over arbitrary K, proving uniformity of C_K across varying
+    number fields, and proving the linear Oesterle-Masser-Vojta abc conjecture over number fields.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
+        stages: (1) mathematical design of the number-field adelic determinant contraction,
+        unit-balanced generator decomposition, and Z-basis shell pigeonhole argument, prior-art
+        checks, and the complete Lean 4.35.0 formalization (completed 2026-12-10; per-commit model
+        identifiers were not logged in git metadata); and (2) an Antigravity agent session on
+        2026-12-10 carrying out standalone Palomar Comparator packaging, Lean 4.35 module-system
+        porting, live DOI/arXiv/Zenodo verification, deterministic hygiene auditing, remote Lean
+        and Comparator verification (direct and renamed-module), and GitHub Actions Palomar
+        mechanical preflight.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proofs, checking that all three theorem declarations in Solution.lean match the types in
+    Challenge.lean using only the permitted standard axioms. Literature comparisons and prior-art
+    searches are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Four mathematical and modeling details deserve explicit disclosure:
+    (1) Extra log(log W) numerator factor: Over Q, Pasten (arXiv:2612.02284, unrefereed preprint)
+    obtains log log c << (log rad(abc)) / log log rad(abc). Our quantitative theorem over every
+    fixed algebraic number field K proves
+    Real.posLog (absoluteLogHeight x) <= C_K * (W * Real.log (Real.log W) / Real.log W)
+    for W = max (logarithmicRadical x) 16. Because (log log W) / log W -> 0 as W -> infinity, this
+    strictly breaks the exponential barrier O_K(W) and implies the epsilon-sub-exponential bound
+    h_K(x) <= C * exp(epsilon * r_K(x)) for every epsilon > 0; dropping the log(log W) factor over
+    arbitrary K remains open for future tightening.
+    (2) Field dependence and existential constants: The constants C_K and C = C(K, epsilon) depend
+    on the fixed algebraic number field K (not uniform over varying number fields) and are
+    existentially quantified in the headline signatures. Internally the proof constructs them
+    explicitly from field invariants ([K : Q], class number, torsion order, fundamental-unit
+    heights, and shell archimedean factor) without optimizing numerical constants.
+    (3) Totalized finsum in logarithmicRadical and projective radical equivalence:
+    logarithmicRadical x is defined via finsum over IsDedekindDomain.HeightOneSpectrum (O_K) for
+    all x : K so that Challenge.lean contains zero proof terms in its definitions (and zero
+    _private constants). At x = 0 or x = 1 the support is infinite and finsum returns the junk
+    value 0; every theorem explicitly requires x != 0 and x != 1 (or a, b, c != 0 with a + b = c,
+    which forces a / c != 0 and 1 - a / c = b / c != 0), where both x and 1 - x have finite
+    multiplicative support (proved in finrank_mul_logarithmicRadical_eq). For a, b, c in K \ {0}
+    with a + b = c, v_p(a / c) != 1 or v_p(1 - a / c) != 1 holds if and only if v_p(a), v_p(b),
+    v_p(c) are not all equal, so logarithmicRadical (a / c) is the exact canonical degree-normalized
+    projective radical of [a : b : c].
+    (4) Height normalization and floor W >= 16: absoluteLogHeight x = Height.logHeight₁ x / [K : Q]
+    and Height.logHeight ![a, b, c] / [K : Q] use Mathlib's native relative heights divided by
+    [K : Q], matching the standard absolute logarithmic Weil height (for K = Q and coprime positive
+    integers a + b = c, h_Q(a / c) = log c and r_Q(a / c) = log rad(abc)). Taking
+    W = max (logarithmicRadical x) 16 ensures W >= 16 > e^2, so Real.log W > 2 and
+    Real.log (Real.log W) > 0 everywhere with no log 0 or division-by-zero artifact.
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Automated prior-art searches (2026-12-10), live DOI/arXiv/Zenodo citation verification, and deterministic repository audit (not kernel-verified)"
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, zero-_private Challenge check, and Palomar Comparator check (direct and renamed-module) on the formal proofs"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Automated prior-art searches on 2026-12-10
+    across arXiv, Crossref, Zenodo, Gyory (2022), Scoones (2024), Pasten (arXiv:2612.02284), and
+    the live Palomar Registry found no prior unconditional sub-exponential abc bound (proved or
+    formalized) over arbitrary algebraic number fields K without class-number, unit-rank, or
+    prime-factor restrictions. Coverage limits apply outside the searched venues.
+alignment:
+  namespace: NumberFieldSubexponentialAbc
+  statements:
+    - source: >-
+        Quantitative unconditional sub-exponential abc inequality over arbitrary algebraic number
+        fields K: for all x in K \ {0, 1} with W = max(r_K(x), 16),
+        log+(h_K(x)) <= C_K * (W * log(log W) / log W)
+      lean: "NumberFieldSubexponentialAbc.number_field_abc_subexponential_quantitative"
+      module: Challenge
+      status: proved
+    - source: >-
+        Unconditional epsilon-sub-exponential abc inequality over arbitrary algebraic number fields
+        K: for every epsilon > 0, there exists C > 0 such that h_K(x) <= C * exp(epsilon * r_K(x))
+        for all x in K \ {0, 1}
+      lean: "NumberFieldSubexponentialAbc.number_field_abc_subexponential"
+      module: Challenge
+      status: proved
+    - source: >-
+        Homogeneous projective a + b = c sub-exponential abc inequality over arbitrary algebraic
+        number fields K: for every epsilon > 0, there exists C > 0 such that
+        h_K([a : b : c]) <= C * exp(epsilon * r_K(a / c)) for all a, b, c in K \ {0} with a + b = c
+      lean: "NumberFieldSubexponentialAbc.number_field_abc_triple_subexponential"
+      module: Challenge
+      status: proved

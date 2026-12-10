@@ -1,0 +1,79 @@
+{
+  "title": "Unconditional Sub-Exponential abc Inequality over Arbitrary Algebraic Number Fields (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving an unconditional sub-exponential abc inequality over every fixed algebraic number field K, with zero hypotheses on class number, unit rank, or prime factors, and without Baker's theory of linear forms in logarithms. Establishes (1) the quantitative bound log+(h_K(x)) <= C_K * (W * log(log W) / log W) for W = max(r_K(x), 16) and all x in K \\ {0, 1}; (2) the epsilon-sub-exponential bound h_K(x) <= C * exp(epsilon * r_K(x)) for every epsilon > 0; and (3) the homogeneous projective a + b = c form Height.logHeight ![a, b, c] / [K : Q] <= C * exp(epsilon * r_K(a / c)) for all a, b, c in K \\ {0} with a + b = c. Breaks the published Gyory-Yu (2006) and Gyory (2008, 2022) exponential barrier over general number fields and extends the rational sub-exponential bounds of Zhang (PALOMAR-2026-11-20-000026) and Pasten (arXiv:2612.02284) to every fixed algebraic number field K. Verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "abc conjecture",
+    "algebraic number fields",
+    "sub-exponential bound",
+    "Weil height",
+    "Diophantine inequalities",
+    "adelic Product Formula"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2612.02284",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4064/aa123-1-2",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.4064/aa133-3-6",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5486/PMD.2022.9431",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1112/mtk.12230",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2111.07791",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24407806",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/bf01294603",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/bf01445201",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1215/s0012-7094-01-10815-6",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BFb0072989",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

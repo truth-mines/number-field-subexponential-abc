@@ -1,0 +1,8 @@
+module
+
+public import NumberFieldSubexponentialAbc.ChallengeDefs
+public import NumberFieldSubexponentialAbc.ArcsAndPrimes
+public import NumberFieldSubexponentialAbc.WeightedInjectivity
+public import NumberFieldSubexponentialAbc.AdelicDeterminantBound
+public import NumberFieldSubexponentialAbc.MinkowskiShellAndGenerators
+public import NumberFieldSubexponentialAbc.SubexponentialBound
