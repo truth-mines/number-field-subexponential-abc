@@ -3,13 +3,15 @@ version: v0.4
 project:
   name: "Unconditional Sub-Exponential abc Inequality over Arbitrary Algebraic Number Fields"
   description: >-
-    Standalone Lean 4.35.0 formalization over Mathlib proving an unconditional sub-exponential abc
-    inequality over every fixed algebraic number field K ([Field K] [NumberField K]), with zero
+    Standalone Lean 4.35.0 formalization over Mathlib adapting Hector Pasten's rational
+    weighted-interpolation and determinant-contraction framework (arXiv:2612.02284, unrefereed
+    preprint) from Q to prove an unconditional sub-exponential abc inequality over every fixed
+    algebraic number field K ([Field K] [NumberField K]) of degree d = [K : Q], with zero
     hypotheses on class number, unit rank, or prime factors, and without Baker's theory of linear
-    forms in logarithms. Let h_K(x) = Height.logHeight₁ x / [K : Q] denote the absolute logarithmic
+    forms in logarithms. Let h_K(x) = Height.logHeight₁ x / d denote the absolute logarithmic
     Weil height (absoluteLogHeight) and let r_K(x) denote the degree-normalized logarithmic radical
-    (logarithmicRadical), summing log N_{K/Q}(p) / [K : Q] over all height-one prime ideals p of
-    O_K where v_p(x) != 1 or v_p(1 - x) != 1. Three headline theorems are formalized:
+    (logarithmicRadical), summing log N_{K/Q}(p) / d over all height-one prime ideals p of O_K
+    where v_p(x) != 1 or v_p(1 - x) != 1. Three headline theorems are formalized:
     (1) number_field_abc_subexponential_quantitative: for every number field K, there exists
     C_K > 0 such that for all x in K \ {0, 1} with W = max(r_K(x), 16),
     log+(h_K(x)) <= C_K * (W * log(log W) / log W);
@@ -17,17 +19,26 @@ project:
     that for all x in K \ {0, 1}, h_K(x) <= C * exp(epsilon * r_K(x));
     (3) number_field_abc_triple_subexponential: for every K and every epsilon > 0, there exists
     C > 0 such that for all a, b, c in K \ {0} with a + b = c,
-    Height.logHeight ![a, b, c] / [K : Q] <= C * exp(epsilon * r_K(a / c)).
-    This strictly breaks the standing published exponential barrier log+(h_K(x)) <<_K 1 + r_K(x)
-    of Gyory-Yu (2006) and Gyory (2008, 2022) over arbitrary algebraic number fields K, and extends
-    the recent unconditional rational sub-exponential bounds of Zhang (PALOMAR-2026-11-20-000026)
-    and Pasten (arXiv:2612.02284, unrefereed preprint) from Q to every fixed number field K.
-    Scope boundaries: the quantitative bound carries a log(log W) numerator factor (whereas Pasten
-    proves W / log W over Q); the constants C_K and C(K, epsilon) depend on K and are existentially
-    quantified in the headline statements; and the linear Oesterle-Masser-Vojta abc conjecture over
-    number fields remains open and outside scope. Verified in Lean 4.35.0 with zero sorry outside
-    Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext,
-    Classical.choice, Quot.sound).
+    Height.logHeight ![a, b, c] / d <= C * exp(epsilon * r_K(a / c)).
+    Carried over from Pasten's Q proof are the sub-exponential bound strategy, the weighted-degree
+    polynomial interpolation grid (gridV, gridS) and evaluation injectivity, the Pasten
+    interpolation matrix and nonsingular minor extraction, finite binomial row reduction,
+    determinant contraction against projective height, and dyadic prime / Fejer-kernel arc
+    selection. New to this number-field extension are the extension to arbitrary fixed number
+    fields K of degree d = [K : Q], the place-by-place Weil-height and logarithmic-radical
+    framework across all finite and infinite places with global Product Formula determinant
+    contraction (without coprimality hypotheses), archimedean and non-archimedean valuation
+    bookkeeping via S_3-involution proximity extraction, Dedekind prime-ideal counting with
+    explicit d-dependence, class-group/torsion/Dirichlet-unit generator balancing, measure-free
+    Z-basis shell pigeonholing across residue classes and complex polar boxes, and an independently
+    written Lean 4.35.0 formalization over Mathlib. This breaks the standing published exponential
+    barrier log+(h_K(x)) <<_K 1 + r_K(x) of Gyory-Yu (2006) and Gyory (2008, 2022) over arbitrary
+    number fields K. Scope boundaries: the quantitative bound carries a log(log W) numerator factor
+    (whereas Pasten proves W / log W over Q); the constants C_K and C(K, epsilon) depend on K and
+    are existentially quantified in the headline statements; and the linear Oesterle-Masser-Vojta
+    abc conjecture over number fields remains open and outside scope. Verified in Lean 4.35.0 with
+    zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms
+    (propext, Classical.choice, Quot.sound).
   authors:
     - Toru Tanaka
   responsible_maintainers:
@@ -42,35 +53,41 @@ classification:
     - "11R04"
     - "11R27"
 sources:
-  - title: >-
-      Unconditional Sub-Exponential abc Inequality over Arbitrary Algebraic Number Fields via
-      Adelic Determinant Contraction and Unit-Balanced Shell Pigeonholing
-    type: original-proof
-    relationship: other
-    note: >-
-      Self-contained Lean 4.35.0 proof generalizing the weighted-interpolation and determinant-
-      contraction approach from Q to arbitrary algebraic number fields K without Baker's method and
-      with zero class-number, unit-rank, or prime-factor restrictions. Develops an elementary
-      Chebyshev dyadic prime count and Fejer second-moment arc selection, weighted polynomial
-      injectivity over arbitrary characteristic-zero fields, global Product Formula adelic
-      determinant contraction without coprimality hypotheses, S_3-involution proximity extraction,
-      class-group/torsion/Dirichlet-unit generator balancing, and a measure-free Z-basis shell
-      pigeonhole argument.
   - title: "A bound related to the abc conjecture"
     type: paper
     id: "doi:10.48550/arXiv.2612.02284"
     location: "arXiv:2612.02284 [math.NT] (2026-12-01, unrefereed preprint)"
     authors:
       - Hector Pasten
-    relationship: background
+    relationship: adapts
     note: >-
-      Unrefereed preprint proving log log c << (log rad(abc)) / log log rad(abc) over Q via
-      weighted polynomial interpolation, determinant contraction, and dyadic arc selection. Our
-      formalization adapts the weighted-interpolation and determinant-contraction architecture to
-      arbitrary algebraic number fields K with full adelic, class-group, Dirichlet-unit, and
-      Z-basis shell machinery, obtaining log+(h_K(x)) <= C_K * (W * log(log W) / log W) (which has
-      an extra log(log W) factor compared to Pasten's W / log W over Q, while still unconditionally
-      sub-exponential for every fixed number field K).
+      Unrefereed preprint proving log log c << (log rad(abc)) / log log rad(abc) over Q without
+      Baker's theory. Carried over and adapted from Pasten's rational result and argument: the
+      sub-exponential bound strategy relating double-logarithmic height to a sublinear function of
+      the logarithmic radical; the weighted-degree polynomial interpolation grid (gridV, gridS)
+      with parameters D = (m + 1) q and K_0 = (m + 2) q and Lemma 2.1 evaluation injectivity in the
+      integer binomial basis (generalized to any characteristic-zero field in
+      WeightedInjectivity.lean); the Pasten interpolation matrix (row blocks A_{r,nu} and C_beta),
+      joint row linear independence, nonsingular square minor extraction, and finite binomial row
+      reduction isolating weighted-degree >= D tail terms; and the determinant-contraction
+      contradiction driven by dyadic prime counting and exponential-sum / Fejer-kernel arc
+      selection (ArcsAndPrimes.lean). New in this number-field extension: (1) generalization of the
+      unconditional sub-exponential abc theorems from Q to every fixed algebraic number field K of
+      arbitrary degree d = [K : Q] with zero class-number, unit-rank, or prime-factor hypotheses,
+      stated via the degree-normalized absolute logarithmic Weil height h_K(x), logarithmic radical
+      r_K(x) over all height-one prime ideals of O_K, and homogeneous projective a + b = c form;
+      (2) place-by-place non-archimedean (ultrametric) and archimedean (Leibniz) determinant
+      contraction across all finite and infinite places combined via Mathlib's global Product
+      Formula (AdelicDeterminantBound.lean), with no coprimality hypothesis between the shell
+      multiplier and modulus ideal; (3) archimedean and non-archimedean valuation bookkeeping via
+      S_3-involution proximity extraction, Dedekind prime-ideal counting with explicit
+      d-dependence, class-group/torsion/Dirichlet-unit generator balancing, measure-free Z-basis
+      shell construction and simultaneous residue / complex polar-box / fractional-part
+      pigeonholing (MinkowskiShellAndGenerators.lean, SubexponentialBound.lean); and (4) an
+      independently written Lean 4.35.0 formalization over Mathlib. Scope trade-off: our
+      quantitative bound over arbitrary K proves log+(h_K(x)) <= C_K * (W * log(log W) / log W)
+      (carrying an extra log(log W) numerator factor relative to Pasten's W / log W over Q, while
+      remaining unconditionally sub-exponential for every fixed K).
   - title: "Bounds for the solutions of S-unit equations and decomposable form equations"
     type: paper
     id: "doi:10.4064/aa123-1-2"
@@ -184,9 +201,14 @@ status:
   scope: >-
     Complete sorry-free Lean 4.35.0 formalization of all three headline theorems in Challenge.lean
     using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero
-    native_decide, and zero sorries outside Challenge.lean. Out of scope: removing the log(log W)
-    numerator factor to match W / log W over arbitrary K, proving uniformity of C_K across varying
-    number fields, and proving the linear Oesterle-Masser-Vojta abc conjecture over number fields.
+    native_decide, and zero sorries outside Challenge.lean. Substantively adapts Pasten's rational
+    weighted-interpolation and determinant-contraction framework (arXiv:2612.02284) to every fixed
+    algebraic number field K of degree d = [K : Q] via new place-by-place adelic Product Formula
+    contraction, archimedean/non-archimedean valuation bookkeeping, class-group and Dirichlet-unit
+    balancing, and Z-basis shell pigeonholing, formalized from scratch in Lean 4.35.0. Out of
+    scope: removing the log(log W) numerator factor to match Pasten's W / log W over Q for
+    arbitrary K, proving uniformity of C_K across varying number fields, and proving the linear
+    Oesterle-Masser-Vojta abc conjecture over number fields.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -198,13 +220,14 @@ automation:
     - method: agent
       tool_setup: >-
         Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
-        stages: (1) mathematical design of the number-field adelic determinant contraction,
-        unit-balanced generator decomposition, and Z-basis shell pigeonhole argument, prior-art
-        checks, and the complete Lean 4.35.0 formalization (completed 2026-12-10; per-commit model
-        identifiers were not logged in git metadata); and (2) an Antigravity agent session on
-        2026-12-10 carrying out standalone Palomar Comparator packaging, Lean 4.35 module-system
-        porting, live DOI/arXiv/Zenodo verification, deterministic hygiene auditing, remote Lean
-        and Comparator verification (direct and renamed-module), and GitHub Actions Palomar
+        stages: (1) mathematical design adapting Pasten's rational framework to arbitrary number
+        fields via adelic determinant contraction, unit-balanced generator decomposition, and
+        Z-basis shell pigeonholing, prior-art checks, and the complete Lean 4.35.0 formalization
+        (completed 2026-12-10; per-commit model identifiers were not logged in git metadata); and
+        (2) Antigravity agent sessions on 2026-12-10 carrying out standalone Palomar Comparator
+        packaging, Lean 4.35 module-system porting, live DOI/arXiv/Zenodo verification,
+        deterministic hygiene auditing, remote Lean and Comparator verification (direct and
+        renamed-module), documentation and provenance metadata updates, and GitHub Actions Palomar
         mechanical preflight.
   notes: >-
     Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
@@ -213,8 +236,26 @@ automation:
     searches are not verified by Lean's kernel.
 fidelity:
   divergences: >-
-    Four mathematical and modeling details deserve explicit disclosure:
-    (1) Extra log(log W) numerator factor: Over Q, Pasten (arXiv:2612.02284, unrefereed preprint)
+    Five provenance, mathematical, and modeling details deserve explicit disclosure:
+    (1) Provenance and adaptation from Pasten (arXiv:2612.02284, unrefereed preprint): This
+    formalization substantively adapts Pasten's rational sub-exponential abc argument from Q to
+    every fixed algebraic number field K of degree d = [K : Q]. Carried over from Pasten are the
+    weighted-degree polynomial interpolation grid (gridV, gridS), evaluation injectivity (Lemma 2.1
+    generalized to characteristic-zero fields in WeightedInjectivity.lean), the Pasten
+    interpolation matrix and nonsingular square minor extraction, finite binomial row reduction
+    isolating weighted-degree >= D terms, determinant contraction against projective height, and
+    dyadic prime / Fejer-kernel arc selection (ArcsAndPrimes.lean). New to this number-field
+    extension are the extension to arbitrary fixed number fields K (arbitrary degree d, class
+    number, and unit rank, with no prime-factor restrictions), the place-by-place Weil-height and
+    logarithmic-radical formulation across all finite and infinite places plus the homogeneous
+    projective a + b = c form, global Product Formula adelic determinant contraction without
+    coprimality assumptions (AdelicDeterminantBound.lean), archimedean and non-archimedean
+    valuation bookkeeping via S_3-involution proximity extraction, Dedekind prime-ideal counting
+    with explicit d-dependence, class-group/torsion/Dirichlet-unit generator balancing,
+    measure-free Z-basis shell and simultaneous residue / polar-box / fractional-part pigeonholing
+    (MinkowskiShellAndGenerators.lean, SubexponentialBound.lean), and the independently written
+    Lean 4.35.0 codebase over Mathlib.
+    (2) Extra log(log W) numerator factor: Over Q, Pasten (arXiv:2612.02284, unrefereed preprint)
     obtains log log c << (log rad(abc)) / log log rad(abc). Our quantitative theorem over every
     fixed algebraic number field K proves
     Real.posLog (absoluteLogHeight x) <= C_K * (W * Real.log (Real.log W) / Real.log W)
@@ -222,12 +263,13 @@ fidelity:
     strictly breaks the exponential barrier O_K(W) and implies the epsilon-sub-exponential bound
     h_K(x) <= C * exp(epsilon * r_K(x)) for every epsilon > 0; dropping the log(log W) factor over
     arbitrary K remains open for future tightening.
-    (2) Field dependence and existential constants: The constants C_K and C = C(K, epsilon) depend
+    (3) Field dependence and existential constants: The constants C_K and C = C(K, epsilon) depend
     on the fixed algebraic number field K (not uniform over varying number fields) and are
     existentially quantified in the headline signatures. Internally the proof constructs them
-    explicitly from field invariants ([K : Q], class number, torsion order, fundamental-unit
-    heights, and shell archimedean factor) without optimizing numerical constants.
-    (3) Totalized finsum in logarithmicRadical and projective radical equivalence:
+    explicitly (abcScaleC1, abcNetC, abcLogFloor, abcRadFloor, abcStarC, abcMainExpC) from
+    d = [K : Q], class number, torsion order, fundamental-unit heights, and the shell archimedean
+    factor without optimizing numerical magnitude.
+    (4) Totalized finsum in logarithmicRadical and projective radical equivalence:
     logarithmicRadical x is defined via finsum over IsDedekindDomain.HeightOneSpectrum (O_K) for
     all x : K so that Challenge.lean contains zero proof terms in its definitions (and zero
     _private constants). At x = 0 or x = 1 the support is infinite and finsum returns the junk
@@ -237,7 +279,7 @@ fidelity:
     with a + b = c, v_p(a / c) != 1 or v_p(1 - a / c) != 1 holds if and only if v_p(a), v_p(b),
     v_p(c) are not all equal, so logarithmicRadical (a / c) is the exact canonical degree-normalized
     projective radical of [a : b : c].
-    (4) Height normalization and floor W >= 16: absoluteLogHeight x = Height.logHeight₁ x / [K : Q]
+    (5) Height normalization and floor W >= 16: absoluteLogHeight x = Height.logHeight₁ x / [K : Q]
     and Height.logHeight ![a, b, c] / [K : Q] use Mathlib's native relative heights divided by
     [K : Q], matching the standard absolute logarithmic Weil height (for K = Q and coprime positive
     integers a + b = c, h_Q(a / c) = log c and r_Q(a / c) = log rad(abc)). Taking
@@ -250,32 +292,35 @@ review:
     - "Mechanical Lean 4.35.0 kernel build, axiom check, zero-_private Challenge check, and Palomar Comparator check (direct and renamed-module) on the formal proofs"
   notes: >-
     No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
-    the workflow as responsible author and maintainer. Automated prior-art searches on 2026-12-10
-    across arXiv, Crossref, Zenodo, Gyory (2022), Scoones (2024), Pasten (arXiv:2612.02284), and
-    the live Palomar Registry found no prior unconditional sub-exponential abc bound (proved or
-    formalized) over arbitrary algebraic number fields K without class-number, unit-rank, or
-    prime-factor restrictions. Coverage limits apply outside the searched venues.
+    the workflow as responsible author and maintainer. The proof substantively adapts Hector
+    Pasten's rational framework (arXiv:2612.02284, unrefereed preprint) to arbitrary fixed number
+    fields K. Automated prior-art searches on 2026-12-10 across arXiv, Crossref, Zenodo, Gyory
+    (2022), Scoones (2024), Pasten (arXiv:2612.02284), and the live Palomar Registry did not find a
+    prior unconditional sub-exponential abc bound (proved or formalized) over arbitrary algebraic
+    number fields K without class-number, unit-rank, or prime-factor restrictions. Coverage limits
+    apply outside the searched venues, and novelty beyond those searched venues is not claimed.
 alignment:
   namespace: NumberFieldSubexponentialAbc
   statements:
     - source: >-
         Quantitative unconditional sub-exponential abc inequality over arbitrary algebraic number
-        fields K: for all x in K \ {0, 1} with W = max(r_K(x), 16),
-        log+(h_K(x)) <= C_K * (W * log(log W) / log W)
+        fields K: for every algebraic number field K, there exists C_K > 0 such that for all
+        x in K \ {0, 1} with W = max(r_K(x), 16), log+(h_K(x)) <= C_K * (W * log(log W) / log W)
       lean: "NumberFieldSubexponentialAbc.number_field_abc_subexponential_quantitative"
       module: Challenge
       status: proved
     - source: >-
         Unconditional epsilon-sub-exponential abc inequality over arbitrary algebraic number fields
-        K: for every epsilon > 0, there exists C > 0 such that h_K(x) <= C * exp(epsilon * r_K(x))
-        for all x in K \ {0, 1}
+        K: for every algebraic number field K and every epsilon > 0, there exists C > 0 such that
+        h_K(x) <= C * exp(epsilon * r_K(x)) for all x in K \ {0, 1}
       lean: "NumberFieldSubexponentialAbc.number_field_abc_subexponential"
       module: Challenge
       status: proved
     - source: >-
         Homogeneous projective a + b = c sub-exponential abc inequality over arbitrary algebraic
-        number fields K: for every epsilon > 0, there exists C > 0 such that
-        h_K([a : b : c]) <= C * exp(epsilon * r_K(a / c)) for all a, b, c in K \ {0} with a + b = c
+        number fields K: for every algebraic number field K and every epsilon > 0, there exists
+        C > 0 such that Height.logHeight ![a, b, c] / [K : Q] <= C * exp(epsilon * r_K(a / c)) for
+        all a, b, c in K \ {0} with a + b = c
       lean: "NumberFieldSubexponentialAbc.number_field_abc_triple_subexponential"
       module: Challenge
       status: proved
